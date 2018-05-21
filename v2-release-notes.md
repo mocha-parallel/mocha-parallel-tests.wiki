@@ -43,7 +43,9 @@ From default `spec` reporter UI perspective you will see additional indentation 
 
 And this is `mocha-parallel-tests` v2 reporter output:
 
-![mocha-parallel-tests spec reporter output](https://user-images.githubusercontent.com/73191/40331597-39f89b38-5d94-11e8-9388-c42a27b0da9b.png)
+<kbd>
+  <img src="https://user-images.githubusercontent.com/73191/40331597-39f89b38-5d94-11e8-9388-c42a27b0da9b.png" alt="mocha-parallel-tests spec reporter output"/>
+</kbd>
 
 ## Misc
 
