@@ -35,7 +35,13 @@ import MochaParallelTests from 'mocha-parallel-tests'; // ES6 modules or TypeScr
 
 Main change happened to all reporters is that each file now gives an additional suite. Let's take `mocha` JSON reporter and 2 test files where each has one test suite with 2 test cases in it. If you pass these files to `mocha` you will see that the number of suites is 2 and it was also 2 for `mocha-parallel-tests` v1. `mocha-parallel-tests` v2 runs all files in separate processes which technically means that each file's top level suite is then merged into the main process top level suite. I.e. you will see not 2 but 4 suites in the output.
 
-From default `spec` reporter UI perspective you will see additional indentation for your tests because this is how it renders suites.
+From default `spec` reporter UI perspective you will see additional indentation for your tests because this is how it renders suites. For example this is the `mocha` reporter output:
+
+![mocha spec reporter output](https://user-images.githubusercontent.com/73191/40331528-0b79999c-5d94-11e8-86ba-ca5213c9fe29.png)
+
+And this is `mocha-parallel-tests` v2 reporter output:
+
+![mocha-parallel-tests spec reporter output](https://user-images.githubusercontent.com/73191/40331597-39f89b38-5d94-11e8-9388-c42a27b0da9b.png)
 
 ## Misc
 
