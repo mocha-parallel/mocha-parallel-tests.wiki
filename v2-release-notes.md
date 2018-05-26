@@ -1,4 +1,4 @@
-v2 is an entirely new version of `mocha-parallel-tests` rewritten in TypeScript from scratch. Its primary focus is to simplify parallelisation of mocha tests: while previously they were executed in one single process **now each file is executed in a separate process**. You can see the list of breaking changes in the [changelog](https://github.com/yandex/mocha-parallel-tests/blob/master/CHANGELOG.md#200). This page covers most of the changes occurred in version 2 from the code features perspective.
+v2 is a new version of `mocha-parallel-tests` rewritten in TypeScript from scratch. Its primary focus is to simplify parallelisation of mocha tests: while previously they were executed in one single process **now each file is executed in a separate process**. You can see the list of breaking changes in the [changelog](https://github.com/yandex/mocha-parallel-tests/blob/master/CHANGELOG.md#200). This page covers most of the changes occurred in version 2 from the code features perspective.
 
 ## Parallelisation
 
