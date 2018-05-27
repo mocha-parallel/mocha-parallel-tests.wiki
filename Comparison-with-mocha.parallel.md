@@ -2,7 +2,7 @@
 
 ## API
 
-This is one of the primary differences between these two. `mocha.parallel` requires you to use its API which mimics `mocha` to run tests while `mocha-parallel-tests` is just a parallel tests runner which ideally doesn't require you to change your tests written for `mocha`: you can just run them with `mocha-parallel-tests`.
+This is one of the primary differences between these two. `mocha.parallel` requires you to use its API which resembles `mocha` to run tests while `mocha-parallel-tests` is just a parallel tests runner which ideally doesn't require you to change your tests written for `mocha`: you can just run them with `mocha-parallel-tests`.
 
 When you're using `mocha.parallel` you write tests in a bit different way than with `mocha` although the API looks quite similar:
 
