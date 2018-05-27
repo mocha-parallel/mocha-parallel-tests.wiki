@@ -3,9 +3,7 @@
 ## API
 > Fast comparison:
 >
-> `mocha-parallel-tests`: ★★★
->
-> `mocha`: ☆☆☆
+> `mocha-parallel-tests`: ★★★<br>`mocha`: ☆☆☆
 
 ## Running tests
 * processes
