@@ -56,7 +56,8 @@ With `mocha-parallel-tests` your tests are ordinary `mocha` tests and you don't 
 
 ## Performance
 
-As you can see it's quite an incorrect way to compare the performance of these two libraries because `mocha.parallel` is using one process and its own API to run tests while `mocha-parallel-tests` forks subprocesses and is a `mocha` extension. However here're some ideas you can take:
+As you can see it's quite an incorrect way to compare the performance of these two libraries because `mocha.parallel` is using one process, specific API to run tests and doesn't provide "true" parallelism, while `mocha-parallel-tests` forks subprocesses and is a `mocha` extension. However here're some ideas you can take:
 
- * async
- * sync
+ * asynchronous tests can benefit from using one process with `mocha.parallel`: it doesn't create a subprocess for each parallel test and this is fine for I/O-heavy tests. Although you're limited in terms of supported reporters (i.e. you can't choose whatever `mocha` or even custom reporter for `mocha` that you like most)
+ * running I/O-heavy tests with `mocha-parallel-tests` can be a good thing to try if you want to keep your `mocha` tests and make them a bit faster. However, the price that you pay here is the RAM which will be allocated for each subprocess.
+ * running synchronous CPU-intensive tests is a task for `mocha-parallel-tests` because it runs each CPU-intensive task in a separate subprocess. However, you can see the benefit here only on multi-core CPU machines: single-core CPU doesn't give you the advantage here.
