@@ -40,12 +40,23 @@ With `mocha-parallel-tests` your tests are ordinary `mocha` tests and you don't 
 
 ## Mocha API compatibility
 
+`mocha.parallel` is re-implementing `mocha` APIs from scratch which means that you can consider writing your code like you're using `mocha` but you will notice that many `mocha` methods are not implemented. There's also no `Mocha.Runner`, `Mocha.Reporter` and other APIs available: only top-level APIs like `parallel()` and `parallel.only()` are supported.
+
+`mocha-parallel-tests` is more like a wrapper on top of `mocha`. It introduces a couple of its own methods (mostly to communicate with subprocesses and set `--max-parallel` value but from end user perspective it's just a `mocha` API because it extends `mocha`.
+
+> `mocha-parallel-tests`: ★★★<br>`mocha.parallel`: ★☆☆
+
 ## Mocha CLI compatibility
-* no mocha
-* 
+
+`mocha.parallel` doesn't offer you a CLI to run tests: you're supposed to write a "main" file which invokes the `parallel()` function which in turn runs all your tests. This "main" file is then executed with `node` like this: `node main.spec.js`. This is not very flexible although you can debug your tests with native node debugger.
+
+`mocha-parallel-tests` has a CLI which is more or less compatible with `mocha` CLI. [Some of the options](https://github.com/yandex/mocha-parallel-tests/tree/master/src/bin/options) are probably not supported but this can be fixed in an easy way. The problem why some of them are not supported is because `mocha`'s CLI is implemented in a monolith file and `mocha-parallel-tests` have to re-implement this from scratch.
+
+> `mocha-parallel-tests`: ★★☆<br>`mocha.parallel`: ★☆☆
 
 ## Performance
 
-## Misc
+As you can see it's quite an incorrect way to compare the performance of these two libraries because `mocha.parallel` is using one process and its own API to run tests while `mocha-parallel-tests` forks subprocesses and is a `mocha` extension. However here're some ideas you can take:
 
-domain
+ * async
+ * sync
