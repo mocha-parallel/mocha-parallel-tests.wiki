@@ -31,7 +31,12 @@ With `mocha-parallel-tests` your tests are ordinary `mocha` tests and you don't 
 > `mocha-parallel-tests`: ★★★<br>`mocha.parallel`: ★☆☆
 
 ## Running tests
-* processes
+
+`mocha-parallel-tests` runs each test spec file in its own process. This means that for each file `mocha-parallel-tests` spawns a new process with [child_process.fork()](https://nodejs.org/api/child_process.html#child_process_child_process_fork_modulepath_args_options) and talks to the subprocess through the IPC channel. This means that the test spec file processing is completely isolated from other tests which can be either a great advantage or a sudden discomfort for you depending on how you design tests. Also, bear in mind that creating node.js new processes is an expensive operation and because of that `mocha-parallel-tests` limits `--max-parallel` by the number of your logical CPU cores although you can change this.
+
+`mocha.parallel` runs all tests in the same process. It doesn't offer true parallelism using multiple processes, which is mostly okay for asynchronous tests where spawning multiple processes is not necessary because your main process can execute some code while waiting for I/O data. But CPU-heavy tests can't be run using this way because CPU-heavy tasks block the CPU and you can achieve parallel execution in this case.
+
+> `mocha-parallel-tests`: ★★☆<br>`mocha.parallel`: ★★☆
 
 ## Mocha API compatibility
 
@@ -40,3 +45,7 @@ With `mocha-parallel-tests` your tests are ordinary `mocha` tests and you don't 
 * 
 
 ## Performance
+
+## Misc
+
+domain
