@@ -12,4 +12,4 @@ You could've argued that we can run the tests with a custom reporter in both mai
 
 As it was mentioned before `mocha-parallel-tests` extends `mocha` in a way which allows running test files in parallel by spawning individual processes per each file. However, right now it's impossible to reuse `mocha` CLI: it's a massive monolith and we can't use code from it without copying.
 
-This means that there can be a `mocha` CLI option which is not supported by `mocha-parallel-tests`. To see the list of supported `mocha` CLI options look into [this directory](https://github.com/yandex/mocha-parallel-tests/tree/master/src/bin/options): it contains all supported `mocha` options. If you're missing one you're welcome to send the PR with support for it.
+This means that there can be a `mocha` CLI option which is not supported by `mocha-parallel-tests`. To see the list of supported `mocha` CLI options look into [this directory](https://github.com/yandex/mocha-parallel-tests/tree/master/src/bin/options). If you're missing one you're welcome to send the PR with support for it.
