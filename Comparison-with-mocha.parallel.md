@@ -50,9 +50,11 @@ With `mocha-parallel-tests` your tests are ordinary `mocha` tests, and you don't
 
 `mocha.parallel` doesn't offer you a CLI to run tests: you're supposed to write a "main" file which invokes the `parallel()` function which in turn runs all your tests. This "main" file is then executed with `node` like this: `node main.spec.js`. This is not very flexible although you can debug your tests with native node debugger.
 
+Another way of getting `mocha` goodness while using `mocha.parallel` is writing your test in `mocha.parallel` style while running it with `mocha`. In this case `it` function comes from `mocha` while you can use `mocha.parallel`'s `parallel` function.
+
 `mocha-parallel-tests` has a CLI which is more or less compatible with `mocha` CLI. [Some of the options](https://github.com/yandex/mocha-parallel-tests/tree/master/src/bin/options) are probably not supported but this can be fixed easily. The problem why some of them are not supported is because `mocha`'s CLI is a monolith file and `mocha-parallel-tests` has to re-implement this from scratch.
 
-> `mocha-parallel-tests`: ★★☆<br>`mocha.parallel`: ★☆☆
+> `mocha-parallel-tests`: ★★☆<br>`mocha.parallel`: ★★☆
 
 ## Performance
 
