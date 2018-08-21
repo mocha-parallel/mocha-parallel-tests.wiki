@@ -26,7 +26,7 @@ parallel('delays', function() {
 
 The pros are you can see what's happening in "parallel". The cons: your test is specific to `mocha.parallel` only and its limitations because `mocha.parallel` has nothing in common with `mocha` and is not using its API even although `mocha` is defined as its peerDependency. Actually, `mocha.parallel` API gives you a minimal subset of `mocha` APIs.
 
-With `mocha-parallel-tests` your tests are ordinary `mocha` tests, and you don't need to import something specific. The only thing which you should keep in mind is that your test spec files are executed at the same time each in its seprate process. Also `mocha-parallel-tests` is heavily using `mocha` APIs and is extending it, not re-implementing.
+With `mocha-parallel-tests` your tests are ordinary `mocha` tests, and you don't need to import something specific. The only thing which you should keep in mind is that your test spec files are executed at the same time each in its separate process. Also `mocha-parallel-tests` is heavily using `mocha` APIs and is extending it, not re-implementing.
 
 > `mocha-parallel-tests`: ★★★<br>`mocha.parallel`: ★☆☆
 
